@@ -51,11 +51,15 @@ h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-h
 .dot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .cname{font-size:.9rem;color:var(--mute);margin-left:4px}
 .cname.warn{color:var(--hero);font-weight:700}
+.szl{margin:-6px 0 0;padding:0 16px 8px;color:var(--mute);font-size:.9rem}
+.my{margin:0 16px 14px;padding:7px 11px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.4}
+.my b{color:var(--red);font-size:1rem}
 .pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 16px 12px}
 .pr b{font-size:1.15rem}
 .op{font:500 .85rem "DM Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
 .op[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .op:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sub b{color:var(--red)}
 .kprice{display:block;font-weight:800;font-size:1.15rem;margin-top:4px}
 .card.kit{border:2px solid var(--hero)}
 .kr{align-items:flex-start}
@@ -105,7 +109,7 @@ body.has-bar{padding-bottom:70px}
 
 <section class="order" id="pedido"><div class="wrap">
   <h2>Haz tu pedido por WhatsApp</h2>
-  <p>Cuéntanos qué piezas y colores quieres y armamos tu kit navideño.</p>
+  <p>Cuéntanos qué piezas y colores quieres y armamos tu kit navideño. Si quieres mayoreo, el precio aplica desde 5 piezas del mismo producto.</p>
   <a class="btn gold" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
 </div></section>
 
@@ -147,7 +151,7 @@ const ITEMS=[
 const FIGS=["Reno con bufanda","Búho con bufanda","Árbol navideño","Osito con gorro","Osito polar","Perrito con gorro","Gnomo Santa","Muñeco de nieve"];
 const FIGIMG={"Reno con bufanda":"reno","Búho con bufanda":"buho","Árbol navideño":"arbol","Osito con gorro":"osocafe","Osito polar":"osopolar","Perrito con gorro":"perro","Gnomo Santa":"gnomosanta","Muñeco de nieve":"munecoNieve"};
 let kitFigs=[],kitStr="";
-const KITCARD=`<article class="card kit"><img src="${IMG.kit}" alt="Kit personalizado con gnomo, reno, osito y muñeco de nieve"><div class="row kr"><div><h3>Kit personalizado</h3><b class="kprice">$450</b><span class="sub">4 figuras a tu elección</span><span class="sub" id="kitsel"></span></div><button class="kb" id="kitbtn" aria-pressed="false">Armar mi kit</button></div></article>`;
+const KITCARD=`<article class="card kit"><img src="${IMG.kit}" alt="Kit personalizado con gnomo, reno, osito y muñeco de nieve"><div class="row kr"><div><h3>Kit personalizado</h3><b class="kprice">$450</b><span class="sub">Mayoreo (desde 5 kits): <b>$400</b> c/kit</span><span class="sub">4 figuras a tu elección</span><span class="sub" id="kitsel"></span></div><button class="kb" id="kitbtn" aria-pressed="false">Armar mi kit</button></div></article>`;
 const sel=new Set();
 document.getElementById("heroimg").src=IMG.portada;
 const half=Array(4).fill('<span>Arma tu kit a tu gusto</span><span>✶</span><span>Pedido abierto</span><span>✶</span><span>Pedidos por WhatsApp</span><span>✶</span>').join("");
@@ -157,7 +161,7 @@ const PIC=new Set(["esferas","renos_adorno","feliz_navidad","nacimiento_minimali
 const chosen={},cur={};
 const swatches=(k,n)=>PIC.has(k)?`<div class="sw" role="radiogroup" aria-label="Color de ${n}">${COLORS.map(([c,h])=>`<button class="dot" role="radio" aria-checked="false" data-k="${k}" data-c="${c}" aria-label="${c}" title="${c}" style="background:${h}"></button>`).join("")}<span class="cname">Elige un color</span></div>`:"";
 const PRICE={
- hohoho:"$100",regalos:"$100",estrellas:"$100",feliz_navidad:"$100",
+ hohoho:"$110",regalos:"$100",estrellas:"$100",feliz_navidad:"$100",
  nacimiento_minimalista:"$200",copos:"$60 el set de 10",cascanueces:"$150 los dos",gorro:"$300",
  gnomosanta:"$150",munecoNieve:"$150",reno:"$150",buho:"$150",arbol:"$150",osocafe:"$150",osopolar:"$150",perro:"$150",
  esferas:[["1 pieza","$35"],["4 piezas","$100"]],
@@ -166,6 +170,38 @@ const PRICE={
  renos_adorno:[["Cada uno","$80"],["Los 3 renos","$200"]],
  gnomo_reno_muneco:[["Cada uno","$80"],["Las 3 figuras","$200"]]
 };
+const SIZE={
+ hohoho:"Tamaño: 11 cm",
+ nacimiento_minimalista:"Tamaño: 13 cm",
+ cascanueces:"Tamaños: 20 y 15 cm",
+ reno_minimalista:"Tamaño: 15 cm",
+ santa_reno_gnomo_cascanueces:"Tamaño: 8 cm",
+ gnomo_reno_muneco:"Tamaños: gnomo y muñeco de 11 cm, reno de 13 cm",
+ renos_adorno:"Tamaño: 17 cm",
+ regalos:"Tamaños: 10, 14 y 7 cm",
+ copos:"Tamaño: 5 cm",
+ esferas:"Tamaño: 9 cm",
+ gorro:"Tamaño: 17 cm",
+ feliz_navidad:"Tamaño: 9 cm de alto por 17 cm de ancho",
+ estrellas:"Tamaños: 16, 12 y 7 cm"
+};
+const sizeBlock=k=>SIZE[k]?`<div class="szl">${SIZE[k]}</div>`:"";
+const MAY={
+ hohoho:"Mayoreo (desde 5): <b>$90</b> c/u",
+ nacimiento_minimalista:"Mayoreo (desde 5): <b>$180</b> c/u",
+ feliz_navidad:"Mayoreo (desde 5): <b>$80</b> c/u",
+ estrellas:"Mayoreo (desde 5): <b>$80</b> c/u",
+ regalos:"Mayoreo (desde 5): <b>$80</b> c/u",
+ gorro:"Mayoreo (desde 5): <b>$250</b> c/u",
+ cascanueces:"Mayoreo (desde 5 pares): <b>$120</b> el par",
+ reno_minimalista:"Mayoreo (desde 5 pares): <b>$220</b> el par",
+ copos:"Mayoreo (desde 5 sets): <b>$50</b> c/set",
+ santa_reno_gnomo_cascanueces:"Mayoreo (desde 5 kits de 4 figuras, o sea 20): <b>$180</b> c/kit",
+ gnomo_reno_muneco:"Mayoreo (desde 5 kits de 3 figuras): <b>$180</b> c/kit",
+ renos_adorno:"Mayoreo (desde 5 kits de 3 renos): <b>$180</b> c/kit"
+};
+["gnomosanta","munecoNieve","reno","buho","arbol","osocafe","osopolar","perro"].forEach(k=>MAY[k]="Mayoreo (desde 5): <b>$120</b> c/u");
+const mayBlock=k=>MAY[k]?`<div class="my">${MAY[k]}</div>`:"";
 const optSel={};
 const priceBlock=k=>{const p=PRICE[k];if(!p)return"";
  if(typeof p==="string")return `<div class="pr"><b>${p}</b></div>`;
@@ -176,7 +212,7 @@ const entry=(k,n)=>{const p=PRICE[k],parts=[];
  else if(p){const o=p[optSel[k]||0];parts.push(o[0]+" "+o[1])}
  return n+(parts.length?" ("+parts.join(", ")+")":"")};
 const refresh=(k,n)=>{if(cur[k]){sel.delete(cur[k]);cur[k]=entry(k,n);sel.add(cur[k]);upd()}};
-document.getElementById("cols").innerHTML=KITCARD+ITEMS.map(([k,n])=>`<article class="card"><img src="${IMG[k]}" alt="${n}" loading="lazy"><div class="row"><h3>${n}</h3><button class="add" data-k="${k}" data-n="${n}" aria-pressed="false">Agregar</button></div>${priceBlock(k)}${swatches(k,n)}</article>`).join("");
+document.getElementById("cols").innerHTML=KITCARD+ITEMS.map(([k,n])=>`<article class="card"><img src="${IMG[k]}" alt="${n}" loading="lazy"><div class="row"><h3>${n}</h3><button class="add" data-k="${k}" data-n="${n}" aria-pressed="false">Agregar</button></div>${sizeBlock(k)}${priceBlock(k)}${mayBlock(k)}${swatches(k,n)}</article>`).join("");
 function link(){
   const t=sel.size?"Hola, quiero armar mi kit navideño con: "+[...sel].join("; ")+".":"Hola, quiero armar mi kit navideño a mi gusto.";
   return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);
