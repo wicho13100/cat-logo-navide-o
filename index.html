@@ -151,7 +151,7 @@ const ITEMS=[
  ["espiral","Árbol en espiral"],
  ["renoT","Reno tipo tejido"],
  ["estrellasT","Estrellas tipo tejido"],
- ["alce","Alce"]
+ ["alce","Alce globo"]
 ];
 const FIGS=["Reno con bufanda","Búho con bufanda","Árbol navideño","Osito con gorro","Osito polar","Perrito con gorro","Gnomo Santa","Muñeco de nieve"];
 const FIGIMG={"Reno con bufanda":"reno","Búho con bufanda":"buho","Árbol navideño":"arbol","Osito con gorro":"osocafe","Osito polar":"osopolar","Perrito con gorro":"perro","Gnomo Santa":"gnomosanta","Muñeco de nieve":"munecoNieve"};
@@ -162,7 +162,7 @@ document.getElementById("heroimg").src=IMG.portada;
 const half=Array(4).fill('<span>Arma tu kit a tu gusto</span><span>✶</span><span>Pedido abierto</span><span>✶</span><span>Pedidos por WhatsApp</span><span>✶</span>').join("");
 document.getElementById("track").innerHTML=half+half;
 const COLORS=[["Rojo","#d4292f"],["Negro","#1c1c1c"],["Café","#8b5a3c"],["Blanco","#f7f7f4"],["Beige","#e4d4b2"]];
-const PIC=new Set(["esferas","renos_adorno","feliz_navidad","nacimiento_minimalista","hohoho","santa_reno_gnomo_cascanueces","estrellas","gnomo_reno_muneco","regalos","cascanueces","copos","reno_minimalista"]);
+const PIC=new Set(["esferas","renos_adorno","feliz_navidad","nacimiento_minimalista","hohoho","santa_reno_gnomo_cascanueces","estrellas","gnomo_reno_muneco","regalos","cascanueces","copos","reno_minimalista","santa","espiral","renoT","estrellasT","alce"]);
 const chosen={},cur={};
 const swatches=(k,n)=>PIC.has(k)?`<div class="sw" role="radiogroup" aria-label="Color de ${n}">${COLORS.map(([c,h])=>`<button class="dot" role="radio" aria-checked="false" data-k="${k}" data-c="${c}" aria-label="${c}" title="${c}" style="background:${h}"></button>`).join("")}<span class="cname">Elige un color</span></div>`:"";
 const PRICE={
